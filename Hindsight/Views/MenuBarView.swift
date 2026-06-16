@@ -8,10 +8,10 @@ struct MenuBarView: View {
             // Status and countdown section
             HStack(spacing: 8) {
                 Circle()
-                    .fill(appState.isPaused ? Color.orange : Color.green)
+                    .fill(statusColor)
                     .frame(width: 6, height: 6)
                     .frame(width: 20, height: 20)
-                
+
                 Text(statusText)
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.secondary)
@@ -87,25 +87,34 @@ struct MenuBarView: View {
                         .foregroundColor(.secondary)
                         .frame(width: 20, height: 20)
                         .font(.system(size: 12))
-                    Text("Quit Oblique Pauses")
+                    Text(appState.isBreakActive ? "Quit — available after your break" : "Quit Oblique Pauses")
                 }
             }
             .buttonStyle(MenuButtonStyle())
+            .disabled(appState.isBreakActive)
             .padding(.vertical, 4)
         }
         .frame(width: 220)
         .background(Color(nsColor: .controlBackgroundColor))
     }
     
+    private var statusColor: Color {
+        if appState.isOnCall { return .blue }
+        return appState.isPaused ? .orange : .green
+    }
+
     private var statusText: String {
+        if appState.isOnCall {
+            return "Paused — on a call"
+        }
         if appState.isPaused {
             return "Breaks Paused"
         }
-        
+
         let timeUntilNext = appState.timeUntilNextBreak
         let minutes = Int(timeUntilNext / 60)
         let seconds = Int(timeUntilNext.truncatingRemainder(dividingBy: 60))
-        
+
         return String(format: "Next break in %d:%02d", minutes, seconds)
     }
 }
@@ -122,17 +131,4 @@ struct MenuButtonStyle: ButtonStyle {
             .background(configuration.isPressed ? Color(nsColor: .selectedContentBackgroundColor) : Color.clear)
     }
 }
-
-// Custom toggle style for menu items
-struct MenuToggleStyle: ToggleStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        Button(action: { configuration.isOn.toggle() }) {
-            HStack {
-                configuration.label
-                    .font(.system(size: 14))
-                Spacer()
-            }
-        }
-        .buttonStyle(MenuButtonStyle())
-    }
-} 
+ 

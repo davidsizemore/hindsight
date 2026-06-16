@@ -20,20 +20,22 @@ struct HindsightApp: App {
             MenuBarIcon()
         }
         .menuBarExtraStyle(.window)
-        
-        WindowGroup {
-            EmptyView()  // This prevents the main window from showing
-        }
-        
-        Settings {
-            EmptyView()
-        }
     }
 }
 
 class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // Hide dock icon
+        // Hide dock icon — this is a menu bar accessory app.
         NSApp.setActivationPolicy(.accessory)
+    }
+
+    /// Block quitting (including ⌘Q) while a break is on screen, so the break
+    /// can't be skipped by quitting the app.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        if AppState.shared?.isBreakActive == true {
+            NSSound.beep()
+            return .terminateCancel
+        }
+        return .terminateNow
     }
 }
