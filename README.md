@@ -1,6 +1,6 @@
 # Oblique Pauses
 
-![Oblique Pauses App Screenshot](./assets/hindsight-hero.jpg)
+![Oblique Pauses App Screenshot](./assets/hindsight-hero2.jpg)
 
 This MacOS app helps you rest your eyes following the 20/20/20 rule—reminding you to look away from your screen every 20 minutes for 20 seconds at something 20 feet away. Instead of a simple timer, it features Brian Eno's *Oblique Strategies*, offering prompts to shift your perspective and reset your focus. Give your eyes a break, and let your mind wander.
 
@@ -8,14 +8,17 @@ This MacOS app helps you rest your eyes following the 20/20/20 rule—reminding 
 
 - Unobtrusive menu bar presence
 - Regular break reminders
-- Break modal featuring *Oblique Strategies*
+- Full-screen break that blocks every window, so the break can't be worked around
+- Quitting is disabled while a break is on screen
+- Automatically pauses while you're on a video or audio call (camera or microphone in use)
+- Break modal featuring *Oblique Strategies*, with an optional Terminal style
 - Launch at login option
 - Pause/resume functionality
 
 ## Requirements
 
-- macOS 11.0 or later
-- Xcode 14.0 or later (for development)
+- macOS 14.0 (Sonoma) or later
+- Xcode 16.0 or later (for development)
 
 ## Installation
 
@@ -27,7 +30,7 @@ git clone https://github.com/davidsizemore/hindsight.git
 2. Open the project in Xcode:
 ```bash
 cd hindsight
-open ObliquePauses.xcodeproj
+open Hindsight.xcodeproj
 ```
 
 3. Archive the project:
@@ -37,7 +40,7 @@ open ObliquePauses.xcodeproj
    - Choose "Copy App" and select a location (like your Desktop)
    
 4. Install the app:
-   - Drag the exported ObliquePauses.app to your Applications folder
+   - Drag the exported "Oblique Pauses.app" to your Applications folder
    - Launch Oblique Pauses from your Applications folder
 
 ## Usage
